@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { geistSans, geistMono } from "@/app/fonts";
 
 export const metadata: Metadata = {
-  title: "Next Learn",
+  title: {
+    default: "Learn Next JS",
+    template: "%s | Amdev",
+  },
   description: "Project for Next Learning",
 };
 
@@ -25,7 +18,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <div className="">{children}</div>
+        <div className="w-dvw overflow-x-hidden">{children}</div>
       </body>
     </html>
   );

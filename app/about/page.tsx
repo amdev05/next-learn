@@ -1,11 +1,24 @@
-import Link from "next/link";
+import { marked } from "marked";
+import { readFile } from "node:fs/promises";
+import { Metadata } from "next";
+import CopyLinkButton from "@/components/CopyLinkButton";
 
-export default function About() {
+export const metadata: Metadata = {
+  title: "About Me",
+  description: "Project for Next Learning",
+};
+
+export default async function About() {
+  const text = await readFile("./content/about.md", "utf8");
+  const html = await marked(text);
+
   return (
-    <div className="h-500 w-full bg-sky-200 flex flex-col justify-between">
-      <p>top</p>
-      <Link href={"/products/1"}>Products 1</Link>
-      <p>bottom</p>
+    <div className="p-5">
+      <h1 className="font-bold">About</h1>
+
+      <article dangerouslySetInnerHTML={{ __html: html }} className="prose" />
+
+      <CopyLinkButton />
     </div>
   );
 }

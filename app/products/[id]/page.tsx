@@ -1,10 +1,18 @@
 import Count from "@/components/Count";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Product 1",
-  description: "this product is product 1",
-};
+// export const metadata: Metadata = {
+//   title: "Product 1",
+//   description: "this product is product 1",
+// };
+
+export async function generateMetadata(props: PageProps<"/products/[id]">) {
+  const { id } = await props.params;
+  return {
+    title: `Product ${id}`,
+    description: `this product is product ${id}`,
+  };
+}
 
 export default async function product(props: PageProps<"/products/[id]">) {
   const { id } = await props.params;
